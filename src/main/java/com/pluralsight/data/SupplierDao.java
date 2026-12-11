@@ -25,13 +25,15 @@ public class SupplierDao {
             statement.setInt(1,supplierId);
 
             try (ResultSet results = statement.executeQuery()) {
+
+                if (results.next()) {
+
                     supplier = new Supplier(
                             results.getInt("SupplierID"),
                             results.getString("CompanyName"),
                             results.getString("ContactName"),
                             results.getString("Country"));
-                    
-                    
+                }
             }
         } catch (SQLException e) {
             System.out.println("getById failed: " + e.getMessage());
